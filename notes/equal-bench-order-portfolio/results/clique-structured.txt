@@ -1,0 +1,3 @@
+triangle chains: all pieces accepted through 20 blocks; last sizes = {3: 60, 6: 19}
+circulant n=18 offsets=(4, 7): no clique separator of size <=3, still rejected
+circulant n=27 offsets=(1, 5, 11): no clique separator of size <=3, still rejected

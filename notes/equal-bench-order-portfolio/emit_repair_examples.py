@@ -58,7 +58,10 @@ private def queueBfs (n mask : Nat) : Nat → List Nat → List Nat → List Nat
       let fresh := (List.range n).filter (fun v => adj mask u v && !seen.contains v)
       queueBfs n mask fuel (rest ++ fresh) (seen ++ fresh)
 """)
-    for name, n, mask, expect in (("block", 10, initial, False), ("grouped", 10, grouped, True), ("bfs", 18, new18, True)):
+    for name, n, mask, expect in (
+        ("block", 10, initial, False), ("grouped", 10, grouped, True), ("bfs", 18, new18, True),
+        ("triangle", 3, 7, True), ("prism", 6, 29327, True),
+    ):
         emit_case(name, n, mask, expect)
 
     print(f"""private def groupOrder : List Nat := {grouped_order}
@@ -88,6 +91,9 @@ theorem bfs18_recovers :
     (∀ i j : Fin 18, adj {new18} i.val j.val = adj {old18} (traversal18.getD i.val 18) (traversal18.getD j.val 18)) ∧
     answer 18 2 {new18} candidate = true :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, bfsanswer⟩
+
+theorem triangle_prism_accepted : answer 3 2 7 candidate = true ∧ answer 6 2 29327 candidate = true :=
+  ⟨triangleanswer, prismanswer⟩
 
 end EqualBench.GreedyRepair.Examples""")
 

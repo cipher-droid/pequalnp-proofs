@@ -1,0 +1,2 @@
+n=10 representatives=12005168 colorable=2109828 original_misses=233
+has_clique_separator=97 repaired=85 still_rejected=148

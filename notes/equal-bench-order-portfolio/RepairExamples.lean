@@ -141,6 +141,42 @@ private theorem bfsout : (replayOutput 18 10704428474276271730522418520867855994
 private theorem bfsanswer : answer 18 2 10704428474276271730522418520867855994899990907 candidate = true :=
   replay_after_fixed (elapsed := 38879) (by decide) rfl (by decide) bfsprefix bfsfixed bfsout
 
+private def triangles0 : ReplayState := (0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0)
+
+private def triangles4 : ReplayState := (0x0, 0x0, 0x0, 0x49, 0x92, 0x124, 0x1ff)
+
+private theorem triangleh0 : replay 3 7 4 triangles0 = triangles4 := by decide +kernel
+
+private theorem trianglefixed : replay 3 7 1 triangles4 = triangles4 := by decide +kernel
+
+private theorem triangleprefix : replay 3 7 4 triangles0 = triangles4 := by
+  calc
+    replay 3 7 4 triangles0 = replay 3 7 0 triangles4 := replay_advance (a := 4) (b := 0) triangleh0
+    _ = triangles4 := rfl
+
+private theorem triangleout : (replayOutput 3 7 triangles4 == 2 ^ (3 ^ 2) - 1) = true := by decide +kernel
+
+private theorem triangleanswer : answer 3 2 7 candidate = true :=
+  replay_after_fixed (elapsed := 1079) (by decide) rfl (by decide) triangleprefix trianglefixed triangleout
+
+private def prisms0 : ReplayState := (0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0)
+
+private def prisms7 : ReplayState := (0x0, 0x0, 0x0, 0x451451451, 0x8a28a28a2, 0x30c30c30c, 0xfffffffff)
+
+private theorem prismh0 : replay 6 29327 7 prisms0 = prisms7 := by decide +kernel
+
+private theorem prismfixed : replay 6 29327 1 prisms7 = prisms7 := by decide +kernel
+
+private theorem prismprefix : replay 6 29327 7 prisms0 = prisms7 := by
+  calc
+    replay 6 29327 7 prisms0 = replay 6 29327 0 prisms7 := replay_advance (a := 7) (b := 0) prismh0
+    _ = prisms7 := rfl
+
+private theorem prismout : (replayOutput 6 29327 prisms7 == 2 ^ (6 ^ 2) - 1) = true := by decide +kernel
+
+private theorem prismanswer : answer 6 2 29327 candidate = true :=
+  replay_after_fixed (elapsed := 4319) (by decide) rfl (by decide) prismprefix prismfixed prismout
+
 private def groupOrder : List Nat := [1, 2, 5, 9, 3, 6, 7, 0, 4, 8]
 
 private def traversal18 : List Nat := [0, 4, 7, 11, 14, 8, 15, 3, 10, 1, 12, 17, 6, 5, 16, 13, 2, 9]
@@ -168,5 +204,8 @@ theorem bfs18_recovers :
     (∀ i j : Fin 18, adj 10704428474276271730522418520867855994899990907 i.val j.val = adj 809105084763195980874601769255278713252218944 (traversal18.getD i.val 18) (traversal18.getD j.val 18)) ∧
     answer 18 2 10704428474276271730522418520867855994899990907 candidate = true :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, bfsanswer⟩
+
+theorem triangle_prism_accepted : answer 3 2 7 candidate = true ∧ answer 6 2 29327 candidate = true :=
+  ⟨triangleanswer, prismanswer⟩
 
 end EqualBench.GreedyRepair.Examples

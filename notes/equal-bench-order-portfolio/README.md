@@ -28,7 +28,8 @@ bash replay.sh
 
 ## Follow-up: how the template searches
 
-[Greedy repair note](GREEDY-REPAIR.md): a graph-level derivation of the candidate, a Lean-checked family requiring an unbounded number of simultaneous repair seeds, and tests of breadth-first reordering.
+- [Greedy repair note](GREEDY-REPAIR.md): a graph-level derivation of the candidate, a Lean-checked family requiring an unbounded number of simultaneous repair seeds, and tests of breadth-first reordering.
+- [Clique-separator fallback](CLIQUE-SEPARATORS.md): verified coloring gluing, an explicit split that repairs the triangle chains, and a fixed-order benchmark.
 
 ## Computed evidence, not Lean completeness claims
 

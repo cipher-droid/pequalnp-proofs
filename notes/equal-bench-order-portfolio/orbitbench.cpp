@@ -180,7 +180,7 @@ std::pair<bool,bool> portfolio(const Model<N>& model, Graph graph, bool base, bo
 }
 
 template<int N>
-void census(const Model<N>& model, bool colorable_only) {
+void census(const Model<N>& model, bool colorable_only, bool list_all_misses) {
     std::string line;
     std::uint64_t n=0, colorable=0, evaluated_noncolorable=0;
     std::array<std::uint64_t,5> fp{}, fn{};
@@ -197,7 +197,7 @@ void census(const Model<N>& model, bool colorable_only) {
         for(std::size_t i=0;i<pred.size();++i) { fp[i]+=pred[i]&&!truth; fn[i]+=!pred[i]&&truth; }
         if (truth && !dihedral) std::cout<<"miss "<<line<<" "<<m<<'\n';
         if (truth && !(base||rev) && fn[2]<=12) std::cout<<"miss_both "<<line<<" "<<m<<'\n';
-        if (truth && !base && fn[0]<=12) std::cout<<"miss_identity "<<line<<" "<<m<<'\n';
+        if (truth && !base && (list_all_misses || fn[0]<=12)) std::cout<<"miss_identity "<<line<<" "<<m<<'\n';
         if (n<=4 && base!=model.answer(m,false)) throw std::runtime_error("early exit disagrees with full clock");
     }
     std::cout<<"n="<<N<<" graphs="<<n<<" colorable="<<colorable<<" tested_noncolorable="<<evaluated_noncolorable<<'\n';
@@ -284,18 +284,19 @@ template<int N>
 void run(const std::vector<Rule>& rules, std::string mode, std::uint64_t m) {
     const Model<N> model(rules);
     if(m >= (Graph(1)<<(N*(N-1)/2))) throw std::runtime_error("mask out of range");
-    if(mode=="census" || mode=="census-colorable") census(model,mode=="census-colorable");
+    if(mode=="census" || mode=="census-colorable" || mode=="list-misses")
+        census(model,mode!="census",mode=="list-misses");
     else if(mode=="orbit" || mode=="find") orbit(model,m,mode=="find");
     else if(mode=="one") std::cout<<"mask="<<m<<" answer="<<model.answer(m)<<" colorable="<<model.color(m)<<'\n';
     else if(mode=="plant") plant(model,m);
-    else throw std::runtime_error("usage: orbitbench RULES 9|10|11 census | census-colorable | orbit MASK | find MASK | one MASK | plant COUNT");
+    else throw std::runtime_error("usage: orbitbench RULES 9|10|11 census | census-colorable | list-misses | orbit MASK | find MASK | one MASK | plant COUNT");
 }
 
 int main(int argc,char** argv) {
     if(argc!=4 && argc!=5) return 2;
     try {
         const std::string mode=argv[3];
-        const bool reads_stdin=mode=="census" || mode=="census-colorable";
+        const bool reads_stdin=mode=="census" || mode=="census-colorable" || mode=="list-misses";
         if (reads_stdin != (argc==4)) throw std::runtime_error("expected one mask for this mode");
         const auto rules=parse_rules(argv[1]);
         int n=std::stoi(argv[2]);
