@@ -1,0 +1,8 @@
+'EqualBench.GreedyRepair.color_proper' depends on axioms: [propext, Quot.sound]
+'EqualBench.GreedyRepair.greedy_iff_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.seeds_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.seeds_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.connected_without_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.grouped_color_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.Examples.two_blocks_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.Examples.bfs18_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]

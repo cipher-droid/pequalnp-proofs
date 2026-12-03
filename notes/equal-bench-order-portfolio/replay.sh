@@ -15,7 +15,8 @@ test "$(git hash-object "$source_dir/PEqualNP/Outside/L_lib_7508.lean")" = c98ca
 cp "$source_dir/PEqualNP/Defs/UniformTemplate.lean" "$work/PEqualNP/Defs/"
 cp "$source_dir/PEqualNP/Outside/L_lib_7508.lean" "$work/PEqualNP/Outside/"
 cp "$study/ReplayDefs.lean" "$work/PEqualNP/Defs.lean"
-for mod in OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness AuditPortfolio; do
+for mod in OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness AuditPortfolio \
+           RepairFamily RepairExamples AuditRepair; do
     cp "$study/$mod.lean" "$work/"
 done
 
@@ -23,7 +24,8 @@ cd -- "$work"
 export LEAN_PATH="$work:$library_path"
 lean --version
 for mod in PEqualNP/Defs/UniformTemplate PEqualNP/Defs PEqualNP/Outside/L_lib_7508 \
-           OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness; do
+           OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness RepairFamily RepairExamples; do
     lean -j 1 -M 2400 -o "$mod.olean" "$mod.lean"
 done
 lean -j 1 -M 2400 AuditPortfolio.lean
+lean -j 1 -M 2400 AuditRepair.lean

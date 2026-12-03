@@ -1076,4 +1076,51 @@ theorem dihedral_witness :
     threeCol 18 809105084763195980874601769255278713252218944 = true ∧ answer 18 2 809105084763195980874601769255278713252218944 candidate = false :=
   ⟨by decide +kernel, fun v => ⟨paths18 v, paths18_ok v⟩, by decide +kernel, color_circulant, reject_circulant⟩
 
+abbrev ReplayState := Nat × Nat × Nat × Nat × Nat × Nat × Nat
+
+def replay (n m : Nat) : Nat → ReplayState → ReplayState :=
+  iterStep n (2 ^ (n ^ 2) - 1) (lowMask n 2 1) (lowMask n 2 2)
+    (maskOf (n ^ 2) fun t => adj m (dig n t 1) (dig n t 2))
+    (maskOf (n ^ 2) fun t => dig n t 1 == dig n t 2)
+    (maskOf (n ^ 2) fun t => decide (dig n t 2 < dig n t 1))
+
+def replayOutput (n m : Nat) (s : ReplayState) : Nat :=
+  (stepFast n (2 ^ (n ^ 2) - 1) (lowMask n 2 1) (lowMask n 2 2)
+    (maskOf (n ^ 2) fun t => adj m (dig n t 1) (dig n t 2))
+    (maskOf (n ^ 2) fun t => dig n t 1 == dig n t 2)
+    (maskOf (n ^ 2) fun t => decide (dig n t 2 < dig n t 1)) s).2
+
+theorem replay_advance {n m a b : Nat} {u v : ReplayState} (h : replay n m a u = v) :
+    replay n m (a+b) u = replay n m b v := by
+  unfold replay at h ⊢
+  rw [iterStep_add, h]
+
+-- The clock stays symbolic until finite checkpoints and the output comparison are proved.
+theorem replay_after_fixed {n m p elapsed : Nat} {s : ReplayState} {accept : Bool}
+    (hn : 0 < n) (clock : candidate.length * n ^ 2 = elapsed + 1) (hp : p ≤ elapsed)
+    (reached : replay n m p (0,0,0,0,0,0,0) = s) (fixed : replay n m 1 s = s)
+    (out : (replayOutput n m s == 2 ^ (n ^ 2) - 1) = accept) :
+    answer n 2 m candidate = accept := by
+  have stay (i : Nat) : replay n m i s = s := by
+    induction i with
+    | zero => rfl
+    | succ i ih => rw [show i+1 = 1+i by omega, replay_advance fixed, ih]
+  have tail : elapsed = p + (elapsed-p) := by omega
+  have atEnd : replay n m elapsed (0,0,0,0,0,0,0) = s :=
+    calc
+      _ = replay n m (p + (elapsed-p)) (0,0,0,0,0,0,0) := congrArg (fun k => replay n m k _) tail
+      _ = replay n m (elapsed-p) s := replay_advance reached
+      _ = s := stay _
+  have h := last_iter_succ n 2 m hn elapsed (rules.map fun _ => 0)
+  change getRel (iter n 2 m rules (elapsed+1) (rules.map fun _ => 0)) 120 =
+    replayOutput n m (replay n m elapsed (proj (rules.map fun _ => 0))) at h
+  have init : proj (rules.map fun _ => 0) = (0,0,0,0,0,0,0) := rfl
+  rw [init, atEnd] at h
+  have len : rules.length = 120 := rfl
+  change answer n 2 m rules = accept
+  change (getRel (iter n 2 m rules (rules.length * n ^ 2) (rules.map fun _ => 0)) rules.length ==
+    2 ^ (n ^ 2) - 1) = accept
+  rw [show rules.length * n ^ 2 = elapsed+1 from clock, len, h]
+  exact out
+
 end EqualBench.OrderPortfolio.Witness

@@ -26,6 +26,10 @@ Replay with Lean 4.36.0 and the pinned Mathlib cache from this repository:
 bash replay.sh
 ```
 
+## Follow-up: how the template searches
+
+[Greedy repair note](GREEDY-REPAIR.md): a graph-level derivation of the candidate, a Lean-checked family requiring an unbounded number of simultaneous repair seeds, and tests of breadth-first reordering.
+
 ## Computed evidence, not Lean completeness claims
 
 | Test set | Input order misses | Reverse order misses | Both miss |
