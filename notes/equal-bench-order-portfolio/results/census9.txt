@@ -1,0 +1,6 @@
+n=9 graphs=274668 colorable=88500 tested_noncolorable=186168
+policy=identity false_negative=0 false_positive=0
+policy=reverse false_negative=0 false_positive=0
+policy=identity_reverse false_negative=0 false_positive=0
+policy=reverse_plus_cycles false_negative=0 false_positive=0
+policy=dihedral false_negative=0 false_positive=0

@@ -1,0 +1,1 @@
+mask=58046486794 permutations=362880 distinct_masks=362880 accepted=357904 first_accept=49456298250 identity_reverse=362880 dihedral=362880 first_both_fail=0 first_dihedral_fail=0

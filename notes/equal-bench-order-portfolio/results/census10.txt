@@ -1,0 +1,18 @@
+miss_identity I?`DB_kZg 25715072469056
+miss_identity I?`DB_{Zg 25717219952704
+miss_identity I?`DB_{Vg 25992097859648
+miss_identity I?`DB_mNW 30542615709760
+miss_identity I?`DB_]NW 30543689451584
+miss_identity I?`DB_lJg 25611993253952
+miss_identity I?`DB_lZg 25749432207424
+miss_identity I?`DB_lNg 26161749067840
+miss_identity I?`DB_|Zg 25751579691072
+miss_identity I?`DB_|Vg 26026457598016
+miss_identity I?`DB_|Ng 26163896551488
+miss_identity I?`DBHyNO 12944574416960
+n=10 graphs=12005168 colorable=2109828 tested_noncolorable=0
+policy=identity false_negative=233 false_positive=not_censused
+policy=reverse false_negative=0 false_positive=not_censused
+policy=identity_reverse false_negative=0 false_positive=not_censused
+policy=reverse_plus_cycles false_negative=0 false_positive=not_censused
+policy=dihedral false_negative=0 false_positive=not_censused

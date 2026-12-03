@@ -1,0 +1,5 @@
+'EqualBench.OrderPortfolio.reverseMask_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.detects_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.detectsSplit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.union_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.rotated_adjacency' depends on axioms: [propext]

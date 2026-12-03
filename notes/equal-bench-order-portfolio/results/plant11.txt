@@ -1,0 +1,1 @@
+n=11 seed=7726 samples=1000000 identity_fail=245 reverse_fail=218 both_fail=0 dihedral_fail=0
