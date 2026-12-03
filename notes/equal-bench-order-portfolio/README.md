@@ -10,6 +10,10 @@ Adding the single bridge `2–9` gives connected mask `32284067397957081418`. Le
 
 There is also a 20-edge counterexample, mask `32288571856586300362`, with **no articulation vertex**. Lean checks paths avoiding each of the 12 possible deleted vertices, 3-colorability, reversal invariance, and rejection in both passes. Its one-step cyclic shift `520172382083678968` is accepted. Splitting at connected components or single cut vertices thus does not fix every failure of this two-order portfolio.
 
+## A connected graph that defeats all rotations and reflections
+
+The 18-vertex circulant with edges at offsets **±4 and ±7** has mask `809105084763195980874601769255278713252218944`. The map `v ↦ v mod 3` is a proper coloring. Lean checked that the graph is connected, every one of the 18 rotations and every one of the 18 reflections gives exactly the same mask, and the template rejects it. Thus no portfolio restricted to rotations and reflections fixes this example. The search `circulants.py` checked 122 connected modulo-colored circulants before finding this witness; it is not a minimum-order claim.
+
 - `OrderPortfolio.lean` proves coloring pullback and the disjoint-block gluing rule.
 - `ReverseMask.lean` proves the edge relabeling and the generic two-pass rule.
 - `VerifiedPortfolio.lean` instantiates soundness for this exact template using `L-lib-7508`.
@@ -45,6 +49,7 @@ geng 10 | ./orbitbench candidate.rules 10 census-colorable
 python3 -B find_reflection.py 200
 python3 -B connected.py
 python3 -B biconnected.py
+python3 -B circulants.py
 ```
 
 The independent Python evaluator reproduced all the concrete outcomes and agreed with the optimized C++ evaluator on 675 test masks at orders 9, 10, and 11. The main sweeps ran locally, with the nine-vertex run taking about 29 seconds and the ten-vertex representative run about 14 seconds. Raw output is in `results/`.

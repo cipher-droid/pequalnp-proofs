@@ -897,4 +897,183 @@ theorem biconnected_witness :
   obtain ⟨hroot,hskip⟩ := retainedRoot_valid s
   exact ⟨retainedRoot s, hroot, hskip, fun v hv => ⟨routeAvoid s v, routes_avoid s v hv⟩⟩
 
+private def rotateEncode18 (perm : Nat → Nat) : Nat :=
+  (List.range 18).foldl (fun acc j => (List.range j).foldl (fun bits i =>
+    if adj 809105084763195980874601769255278713252218944 (perm i) (perm j) then bits ||| (1 <<< pairIdx i j) else bits) acc) 0
+
+private def walk18 (m : Nat) : Nat → List Nat → Bool
+  | _, [] => true
+  | u, v :: tail => decide (v < 18) && adj m u v && walk18 m v tail
+
+private def paths18 (v : Fin 18) : List Nat := ([[], [4, 8, 1], [14, 10, 6, 2], [7, 3], [4], [4, 8, 1, 5], [14, 10, 6], [7], [4, 8], [4, 8, 1, 5, 9], [14, 10], [11], [4, 8, 12], [7, 3, 17, 13], [14], [4, 15], [4, 8, 12, 16], [7, 3, 17]] : List (List Nat)).getD v.val []
+
+private theorem paths18_ok : ∀ v : Fin 18,
+    (paths18 v).getLastD 0 = v.val ∧ walk18 809105084763195980874601769255278713252218944 0 (paths18 v) = true := by decide +kernel
+
+private abbrev St18 := Nat × Nat × Nat × Nat × Nat × Nat × Nat
+
+private def full18 : Nat := 2 ^ (18 ^ 2) - 1
+private def lowA18 : Nat := lowMask 18 2 1
+private def lowB18 : Nat := lowMask 18 2 2
+private def edge18 : Nat := maskOf (18 ^ 2) fun t => adj 809105084763195980874601769255278713252218944 (dig 18 t 1) (dig 18 t 2)
+private def equal18 : Nat := maskOf (18 ^ 2) fun t => dig 18 t 1 == dig 18 t 2
+private def reverseLt18 : Nat := maskOf (18 ^ 2) fun t => decide (dig 18 t 2 < dig 18 t 1)
+
+private def reach18 : Nat → St18 → St18 :=
+  iterStep 18 full18 lowA18 lowB18 edge18 equal18 reverseLt18
+
+private def output18 (s : St18) : Nat :=
+  (stepFast 18 full18 lowA18 lowB18 edge18 equal18 reverseLt18 s).2
+
+private theorem advance18 {a b : Nat} {u v : St18} (h : reach18 a u = v) :
+    reach18 (a+b) u = reach18 b v := by
+  unfold reach18 at h ⊢
+  rw [iterStep_add, h]
+
+
+private def t18_0 : St18 := (0, 0, 0, 0, 0, 0, 0)
+
+private def t18_8 : St18 := (0, 0, 0, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x42401090042401090042401090042401090042401090042401090042401090042401090042401090, 0x72481c92072481c92072481c92072481c92072481c92072481c92072481c92072481c92072481c920, 0)
+
+private def t18_16 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x78001e00078001e00078001e00078001e00078001e00078001e00078001e00078001e00078001e, 0x210048401210048401210048401210048401210048401210048401210048401210048401210048401, 0x9270249c09270249c09270249c09270249c09270249c09270249c09270249c09270249c09270249c0, 0)
+
+private def t18_24 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x7c001f0007c001f0007c001f0007c001f0007c001f0007c001f0007c001f0007c001f0007c001f, 0x4b4012d004b4012d004b4012d004b4012d004b4012d004b4012d004b4012d004b4012d004b4012d, 0x420490812420490812420490812420490812420490812420490812420490812420490812420490812, 0x240009000240009000240009000240009000240009000240009000240009000240009000240009000, 0)
+
+private def t18_32 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0xfc003f000fc003f000fc003f000fc003f000fc003f000fc003f000fc003f000fc003f000fc003f, 0x92c024b0092c024b0092c024b0092c024b0092c024b0092c024b0092c024b0092c024b0092c024b, 0x100004000100004000100004000100004000100004000100004000100004000100004000100004, 0x480012000480012000480012000480012000480012000480012000480012000480012000480012000, 0)
+
+private def t18_40 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x1fc007f001fc007f001fc007f001fc007f001fc007f001fc007f001fc007f001fc007f001fc007f, 0x12580496012580496012580496012580496012580496012580496012580496012580496012580496, 0, 0, 0)
+
+private def t18_48 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x3fc00ff003fc00ff003fc00ff003fc00ff003fc00ff003fc00ff003fc00ff003fc00ff003fc00ff, 0x434010d00434010d00434010d00434010d00434010d00434010d00434010d00434010d00434010d, 0, 0, 0)
+
+private def t18_56 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x7fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff, 0, 0, 0, 0)
+
+private def t18_64 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x7fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff007fc01ff, 0x92c024b0092c024b0092c024b0092c024b0092c024b0092c024b0092c024b0092c024b0092c024b, 0xb40d2d034b40d2d034b40d2d034b40d2d034b40d2d034b40d2d034b40d2d034b40d2d034b40d2d034, 0x4b6012d804b6012d804b6012d804b6012d804b6012d804b6012d804b6012d804b6012d804b6012d80, 0)
+
+private def t18_72 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0xffc03ff00ffc03ff00ffc03ff00ffc03ff00ffc03ff00ffc03ff00ffc03ff00ffc03ff00ffc03ff, 0x101c04070101c04070101c04070101c04070101c04070101c04070101c04070101c04070101c0407, 0x4a5a129684a5a129684a5a129684a5a129684a5a129684a5a129684a5a129684a5a129684a5a12968, 0xb4a42d290b4a42d290b4a42d290b4a42d290b4a42d290b4a42d290b4a42d290b4a42d290b4a42d290, 0)
+
+private def t18_80 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x1ffc07ff01ffc07ff01ffc07ff01ffc07ff01ffc07ff01ffc07ff01ffc07ff01ffc07ff01ffc07ff, 0x2038080e02038080e02038080e02038080e02038080e02038080e02038080e02038080e02038080e, 0x69485a52169485a52169485a52169485a52169485a52169485a52169485a52169485a52169485a521, 0x94b4252d094b4252d094b4252d094b4252d094b4252d094b4252d094b4252d094b4252d094b4252d0, 0)
+
+private def t18_88 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x3ffc0fff03ffc0fff03ffc0fff03ffc0fff03ffc0fff03ffc0fff03ffc0fff03ffc0fff03ffc0fff, 0x24034900d24034900d24034900d24034900d24034900d24034900d24034900d24034900d24034900d, 0xc0b4b02d2c0b4b02d2c0b4b02d2c0b4b02d2c0b4b02d2c0b4b02d2c0b4b02d2c0b4b02d2c0b4b02d2, 0xa48029200a48029200a48029200a48029200a48029200a48029200a48029200a48029200a4802920, 0)
+
+private def t18_96 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x7ffc1fff07ffc1fff07ffc1fff07ffc1fff07ffc1fff07ffc1fff07ffc1fff07ffc1fff07ffc1fff, 0x4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b, 0x810920424810920424810920424810920424810920424810920424810920424810920424810920424, 0x149005240149005240149005240149005240149005240149005240149005240149005240149005240, 0)
+
+private def t18_104 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0xfffc3fff0fffc3fff0fffc3fff0fffc3fff0fffc3fff0fffc3fff0fffc3fff0fffc3fff0fffc3fff, 0x9005a40169005a40169005a40169005a40169005a40169005a40169005a40169005a40169005a4016, 0x40001000040001000040001000040001000040001000040001000040001000040001000040001, 0x22000880022000880022000880022000880022000880022000880022000880022000880022000880, 0)
+
+private def t18_112 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x1fffc7fff1fffc7fff1fffc7fff1fffc7fff1fffc7fff1fffc7fff1fffc7fff1fffc7fff1fffc7fff, 0x200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d, 0, 0, 0)
+
+private def t18_120 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff, 0, 0, 0, 0)
+
+private def t18_128 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff3fffcffff, 0x4012d004b4012d004b4012d004b4012d004b4012d004b4012d004b4012d004b4012d004b4012d004b, 0x904924124904924124904924124904924124904924124904924124904924124904924124904924124, 0x2da40b6902da40b6902da40b6902da40b6902da40b6902da40b6902da40b6902da40b6902da40b690, 0)
+
+private def t18_136 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0x7fffdffff7fffdffff7fffdffff7fffdffff7fffdffff7fffdffff7fffdffff7fffdffff7fffdffff, 0x8001e00078001e00078001e00078001e00078001e00078001e00078001e00078001e00078001e0007, 0x2d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b4802d200b48, 0x39240e49039240e49039240e49039240e49039240e49039240e49039240e49039240e49039240e490, 0)
+
+private def t18_139 : St18 := (0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x3c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f0003c000f, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0, 0, 0, 0)
+
+private theorem reach18_0 : reach18 8 t18_0 = t18_8 := by decide +kernel
+
+private theorem reach18_8 : reach18 8 t18_8 = t18_16 := by decide +kernel
+
+private theorem reach18_16 : reach18 8 t18_16 = t18_24 := by decide +kernel
+
+private theorem reach18_24 : reach18 8 t18_24 = t18_32 := by decide +kernel
+
+private theorem reach18_32 : reach18 8 t18_32 = t18_40 := by decide +kernel
+
+private theorem reach18_40 : reach18 8 t18_40 = t18_48 := by decide +kernel
+
+private theorem reach18_48 : reach18 8 t18_48 = t18_56 := by decide +kernel
+
+private theorem reach18_56 : reach18 8 t18_56 = t18_64 := by decide +kernel
+
+private theorem reach18_64 : reach18 8 t18_64 = t18_72 := by decide +kernel
+
+private theorem reach18_72 : reach18 8 t18_72 = t18_80 := by decide +kernel
+
+private theorem reach18_80 : reach18 8 t18_80 = t18_88 := by decide +kernel
+
+private theorem reach18_88 : reach18 8 t18_88 = t18_96 := by decide +kernel
+
+private theorem reach18_96 : reach18 8 t18_96 = t18_104 := by decide +kernel
+
+private theorem reach18_104 : reach18 8 t18_104 = t18_112 := by decide +kernel
+
+private theorem reach18_112 : reach18 8 t18_112 = t18_120 := by decide +kernel
+
+private theorem reach18_120 : reach18 8 t18_120 = t18_128 := by decide +kernel
+
+private theorem reach18_128 : reach18 8 t18_128 = t18_136 := by decide +kernel
+
+private theorem reach18_136 : reach18 3 t18_136 = t18_139 := by decide +kernel
+
+private theorem fixed18 : reach18 1 t18_139 = t18_139 := by decide +kernel
+
+private theorem remain18 (k : Nat) : reach18 k t18_139 = t18_139 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [show k+1 = 1+k by omega, advance18 fixed18, ih]
+
+private theorem prefix18 : reach18 139 t18_0 = t18_139 := by
+  calc
+    reach18 139 t18_0 = reach18 131 t18_8 := advance18 (a := 8) (b := 131) reach18_0
+    _ = reach18 123 t18_16 := advance18 (a := 8) (b := 123) reach18_8
+    _ = reach18 115 t18_24 := advance18 (a := 8) (b := 115) reach18_16
+    _ = reach18 107 t18_32 := advance18 (a := 8) (b := 107) reach18_24
+    _ = reach18 99 t18_40 := advance18 (a := 8) (b := 99) reach18_32
+    _ = reach18 91 t18_48 := advance18 (a := 8) (b := 91) reach18_40
+    _ = reach18 83 t18_56 := advance18 (a := 8) (b := 83) reach18_48
+    _ = reach18 75 t18_64 := advance18 (a := 8) (b := 75) reach18_56
+    _ = reach18 67 t18_72 := advance18 (a := 8) (b := 67) reach18_64
+    _ = reach18 59 t18_80 := advance18 (a := 8) (b := 59) reach18_72
+    _ = reach18 51 t18_88 := advance18 (a := 8) (b := 51) reach18_80
+    _ = reach18 43 t18_96 := advance18 (a := 8) (b := 43) reach18_88
+    _ = reach18 35 t18_104 := advance18 (a := 8) (b := 35) reach18_96
+    _ = reach18 27 t18_112 := advance18 (a := 8) (b := 27) reach18_104
+    _ = reach18 19 t18_120 := advance18 (a := 8) (b := 19) reach18_112
+    _ = reach18 11 t18_128 := advance18 (a := 8) (b := 11) reach18_120
+    _ = reach18 3 t18_136 := advance18 (a := 8) (b := 3) reach18_128
+    _ = reach18 0 t18_139 := advance18 (a := 3) (b := 0) reach18_136
+    _ = t18_139 := rfl
+
+private theorem clock18 (k : Nat) (large : 139 ≤ k) : reach18 k t18_0 = t18_139 := by
+  rw [show k = 139 + (k-139) by omega, advance18 prefix18, remain18]
+
+private theorem resolve_output18 (k : Nat) (large : 139 ≤ k) :
+    getRel (iter 18 2 809105084763195980874601769255278713252218944 rules (k+1) (rules.map fun _ => 0)) 120 = output18 t18_139 := by
+  have h := last_iter_succ 18 2 809105084763195980874601769255278713252218944 (by decide) k (rules.map fun _ => 0)
+  change getRel (iter 18 2 809105084763195980874601769255278713252218944 rules (k+1) (rules.map fun _ => 0)) 120 =
+    output18 (reach18 k (proj (rules.map fun _ => 0))) at h
+  have init : proj (rules.map fun _ => 0) = t18_0 := rfl
+  rw [init, clock18 k large] at h
+  exact h
+
+private theorem answer_of_output {n r m d k result : Nat} {rs : List Rule}
+    (hlen : rs.length = d) (htime : d * n ^ r = k)
+    (hout : getRel (iter n r m rs k (rs.map fun _ => 0)) d = result)
+    (not_full : (result == 2 ^ (n ^ r) - 1) = false) : answer n r m rs = false := by
+  unfold answer
+  simp only [hlen, htime, hout]
+  exact not_full
+
+private theorem output18_false : (output18 t18_139 == 2 ^ (18 ^ 2) - 1) = false := by decide +kernel
+
+private theorem reject_circulant : answer 18 2 809105084763195980874601769255278713252218944 rules = false :=
+  answer_of_output (n := 18) (r := 2) (m := 809105084763195980874601769255278713252218944)
+    (d := 120) (k := 38879+1) (rs := rules) (result := output18 t18_139)
+    rfl rfl (resolve_output18 38879 (by decide)) output18_false
+
+private theorem color_circulant : threeCol 18 809105084763195980874601769255278713252218944 = true := by
+  unfold threeCol
+  exact List.any_eq_true.mpr ⟨312916548, List.mem_range.mpr (by decide), by decide +kernel⟩
+
+-- All rotations and reflections leave this connected 3-colorable rejection witness unchanged.
+theorem dihedral_witness :
+    (∀ i j : Fin 18, let d := (j.val+18-i.val)%18;
+      adj 809105084763195980874601769255278713252218944 i.val j.val = decide (d = 4 ∨ d = 7 ∨ d = 11 ∨ d = 14)) ∧
+    (∀ v : Fin 18, ∃ route : List Nat, route.getLastD 0 = v.val ∧ walk18 809105084763195980874601769255278713252218944 0 route = true) ∧
+    (∀ s : Fin 18, rotateEncode18 (fun v => (s.val+v)%18) = 809105084763195980874601769255278713252218944 ∧
+      rotateEncode18 (fun v => (s.val+18-v)%18) = 809105084763195980874601769255278713252218944) ∧
+    threeCol 18 809105084763195980874601769255278713252218944 = true ∧ answer 18 2 809105084763195980874601769255278713252218944 candidate = false :=
+  ⟨by decide +kernel, fun v => ⟨paths18 v, paths18_ok v⟩, by decide +kernel, color_circulant, reject_circulant⟩
+
 end EqualBench.OrderPortfolio.Witness

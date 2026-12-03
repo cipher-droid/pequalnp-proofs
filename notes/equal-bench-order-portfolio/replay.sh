@@ -24,6 +24,6 @@ export LEAN_PATH="$work:$library_path"
 lean --version
 for mod in PEqualNP/Defs/UniformTemplate PEqualNP/Defs PEqualNP/Outside/L_lib_7508 \
            OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness; do
-    lean -j 1 -M 2200 -o "$mod.olean" "$mod.lean"
+    lean -j 1 -M 2400 -o "$mod.olean" "$mod.lean"
 done
-lean -j 1 -M 2200 AuditPortfolio.lean
+lean -j 1 -M 2400 AuditPortfolio.lean

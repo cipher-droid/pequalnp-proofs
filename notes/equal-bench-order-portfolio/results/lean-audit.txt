@@ -4,4 +4,5 @@
 'EqualBench.OrderPortfolio.Witness.union_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EqualBench.OrderPortfolio.Witness.connected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EqualBench.OrderPortfolio.Witness.biconnected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.dihedral_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EqualBench.OrderPortfolio.Witness.rotated_adjacency' depends on axioms: [propext]

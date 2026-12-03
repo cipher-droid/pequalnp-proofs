@@ -1,0 +1,1 @@
+dihedral-fixed connected rejection n=18 mask=809105084763195980874601769255278713252218944 steps=(4, 7) checked=122 states=140 color(i)=i%3
