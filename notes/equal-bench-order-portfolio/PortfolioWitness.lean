@@ -810,4 +810,91 @@ theorem rotated_adjacency : ∀ i j : Fin 12,
     adj 520167981755400912 i.val j.val =
       adj 32284067123079174474 ((i.val+1)%12) ((j.val+1)%12) := by decide +kernel
 
+private def walk (m : Nat) : Nat → List Nat → Bool
+  | _, [] => true
+  | u, v :: tail => decide (v < 12) && adj m u v && walk m v tail
+
+private def routeTo (i : Fin 12) : List Nat := ([[], [2, 5, 1], [2], [3], [4], [2, 5], [2, 9, 6], [2, 9, 7], [2, 9, 11, 8], [2, 9], [2, 9, 6, 10], [2, 9, 11]] : List (List Nat)).getD i.val []
+
+private theorem routes_valid : ∀ v : Fin 12,
+    (routeTo v).getLastD 0 = v.val ∧ walk 32284067397957081418 0 (routeTo v) = true := by decide +kernel
+
+private theorem rejects_bridge : answer 12 2 32284067397957081418 rules = false :=
+  fastAnswerN_eq 100 12 2 32284067397957081418 (by decide) false (by decide +kernel)
+
+private theorem accepts_bridge_shift : answer 12 2 520167982292271824 rules = true :=
+  fastAnswerN_eq 100 12 2 520167982292271824 (by decide) true (by decide +kernel)
+
+private theorem colors_bridge : threeCol 12 32284067397957081418 = true := by
+  unfold threeCol
+  exact List.any_eq_true.mpr ⟨172974, List.mem_range.mpr (by decide), by decide +kernel⟩
+
+private theorem reversal_bridge : reverseMask 12 32284067397957081418 = 32284067397957081418 := by decide +kernel
+
+-- Each vertex has a walk from zero, but the two-order test still rejects.
+theorem connected_witness :
+    32284067397957081418 = 32284067123079174474 ||| (1 <<< pairIdx 2 9) ∧
+    (∀ v : Fin 12, ∃ route : List Nat, route.getLastD 0 = v.val ∧ walk 32284067397957081418 0 route = true) ∧
+    reverseMask 12 32284067397957081418 = 32284067397957081418 ∧
+    threeCol 12 32284067397957081418 = true ∧ detects 12 32284067397957081418 = false ∧
+    (∀ i j : Fin 12, adj 520167982292271824 i.val j.val = adj 32284067397957081418 ((i.val+1)%12) ((j.val+1)%12)) ∧
+    answer 12 2 520167982292271824 candidate = true :=
+  ⟨by decide +kernel, fun v => ⟨routeTo v, routes_valid v⟩, reversal_bridge, colors_bridge,
+    rejects_fixed_reverse 12 2 32284067397957081418 candidate reversal_bridge rejects_bridge, by decide +kernel, accepts_bridge_shift⟩
+
+private def retainedRoot (skip : Fin 12) : Nat := if skip.val = 0 then 1 else 0
+
+private def routeAvoid (skip v : Fin 12) : List Nat :=
+  let routes : List (List (List Nat)) := [
+     [[], [], [4, 2], [4, 3], [4], [5], [4, 9, 6], [4, 2, 7], [4, 2, 7, 8], [4, 9], [4, 2, 7, 10], [4, 9, 11]],
+     [[], [], [2], [3], [4], [2, 5], [2, 7, 6], [2, 7], [2, 7, 8], [4, 9], [2, 7, 10], [2, 7, 11]],
+     [[], [4, 1], [], [3], [4], [4, 5], [4, 9, 6], [4, 9, 7], [4, 9, 7, 8], [4, 9], [4, 9, 6, 10], [4, 9, 11]],
+     [[], [4, 1], [2], [], [4], [2, 5], [2, 7, 6], [2, 7], [2, 7, 8], [4, 9], [2, 7, 10], [2, 7, 11]],
+     [[], [2, 5, 1], [2], [3], [], [2, 5], [2, 7, 6], [2, 7], [2, 7, 8], [2, 7, 9], [2, 7, 10], [2, 7, 11]],
+     [[], [4, 1], [2], [3], [4], [], [2, 7, 6], [2, 7], [2, 7, 8], [4, 9], [2, 7, 10], [2, 7, 11]],
+     [[], [4, 1], [2], [3], [4], [2, 5], [], [2, 7], [2, 7, 8], [4, 9], [2, 7, 10], [2, 7, 11]],
+     [[], [4, 1], [2], [3], [4], [2, 5], [4, 9, 6], [], [4, 9, 11, 8], [4, 9], [4, 9, 6, 10], [4, 9, 11]],
+     [[], [4, 1], [2], [3], [4], [2, 5], [2, 7, 6], [2, 7], [], [4, 9], [2, 7, 10], [2, 7, 11]],
+     [[], [4, 1], [2], [3], [4], [2, 5], [2, 7, 6], [2, 7], [2, 7, 8], [], [2, 7, 10], [2, 7, 11]],
+     [[], [4, 1], [2], [3], [4], [2, 5], [2, 7, 6], [2, 7], [2, 7, 8], [4, 9], [], [2, 7, 11]],
+     [[], [4, 1], [2], [3], [4], [2, 5], [2, 7, 6], [2, 7], [2, 7, 8], [4, 9], [2, 7, 10], []]]
+  (routes.getD skip.val []).getD v.val []
+
+private theorem retainedRoot_valid : ∀ s : Fin 12, retainedRoot s < 12 ∧ retainedRoot s ≠ s.val := by
+  decide +kernel
+
+private theorem routes_avoid : ∀ s v : Fin 12, v ≠ s →
+    (routeAvoid s v).getLastD (retainedRoot s) = v.val ∧
+    walk 32288571856586300362 (retainedRoot s) (routeAvoid s v) = true ∧
+    (routeAvoid s v).all (fun x => x != s.val) = true := by
+  decide +kernel
+
+private theorem rejects_biconnected : answer 12 2 32288571856586300362 rules = false :=
+  fastAnswerN_eq 100 12 2 32288571856586300362 (by decide) false (by decide +kernel)
+
+private theorem accepts_biconnected_shift : answer 12 2 520172382083678968 rules = true :=
+  fastAnswerN_eq 100 12 2 520172382083678968 (by decide) true (by decide +kernel)
+
+private theorem colors_biconnected : threeCol 12 32288571856586300362 = true := by
+  unfold threeCol
+  exact List.any_eq_true.mpr ⟨89868, List.mem_range.mpr (by decide), by decide +kernel⟩
+
+private theorem reversal_biconnected : reverseMask 12 32288571856586300362 = 32288571856586300362 := by decide +kernel
+
+-- The remaining graph is connected after removing any single vertex.
+theorem biconnected_witness :
+    (∀ s : Fin 12, ∃ root : Nat, root < 12 ∧ root ≠ s.val ∧
+      ∀ v : Fin 12, v ≠ s → ∃ route : List Nat, route.getLastD root = v.val ∧
+        walk 32288571856586300362 root route = true ∧ route.all (fun x => x != s.val) = true) ∧
+    reverseMask 12 32288571856586300362 = 32288571856586300362 ∧
+    threeCol 12 32288571856586300362 = true ∧ detects 12 32288571856586300362 = false ∧
+    (∀ i j : Fin 12, adj 520172382083678968 i.val j.val = adj 32288571856586300362 ((i.val+1)%12) ((j.val+1)%12)) ∧
+    answer 12 2 520172382083678968 candidate = true := by
+  refine ⟨?_, reversal_biconnected, colors_biconnected,
+    rejects_fixed_reverse 12 2 32288571856586300362 candidate reversal_biconnected rejects_biconnected,
+    by decide +kernel, accepts_biconnected_shift⟩
+  intro s
+  obtain ⟨hroot,hskip⟩ := retainedRoot_valid s
+  exact ⟨retainedRoot s, hroot, hskip, fun v hv => ⟨routeAvoid s v, routes_avoid s v hv⟩⟩
+
 end EqualBench.OrderPortfolio.Witness

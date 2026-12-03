@@ -1,0 +1,1 @@
+biconnected mask=32288571856586300362 edges=20 added_orbits=2 tried=64 biconnected_tested=18 states=63 coloring=(0, 1, 1, 1, 2, 0, 0, 2, 1, 1, 1, 0)

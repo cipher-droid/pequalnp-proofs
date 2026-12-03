@@ -1,0 +1,5 @@
+connected reflection-fixed graphs checked=72 two-order misses=3
+mask=32284067397957081418 edges=15 construction=bridge 2-9 coloring=(0, 1, 1, 1, 2, 0, 0, 1, 2, 2, 2, 0) states=77 bridges=[(0, 3), (1, 5), (2, 9), (6, 10), (8, 11)]
+mask=32284067123112728906 edges=15 construction=bridge 4-7 coloring=(0, 1, 1, 1, 2, 0, 0, 1, 2, 2, 2, 0) states=82 bridges=[(0, 3), (1, 5), (4, 7), (6, 10), (8, 11)]
+mask=32284068222599190858 edges=16 construction=1 mirrored cross-edge orbit(s) coloring=(0, 1, 1, 1, 2, 0, 0, 2, 1, 1, 1, 0) states=75 bridges=[(0, 3), (1, 5), (6, 10), (8, 11)]
+accepting rotations=[(1, 520167982292271824), (2, 288492064316866602), (3, 20968900838766150148), (4, 9233610826957598753), (5, 23098972453376756100), (7, 493155162978779586), (8, 37254011434606067736), (9, 162305761933009922), (11, 4625513580007401616)]

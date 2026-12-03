@@ -6,6 +6,10 @@ The [120-rule template's all-size soundness](https://github.com/open-goat/pequal
 
 The 3-colorable mask `32284067123079174474` on 12 vertices is unchanged by reversal. The template rejects it, so the two-pass wrapper rejects it as well. It has no edges between vertices `0..5` and `6..11`. Each block is accepted when run separately: their masks are `22858` and `14425`, respectively. This is a failure of closure under disjoint union for the template. A one-position cyclic shift, mask `520167981755400912`, also recovers this example. The supplied proof checks the adjacency maps, coloring, and answers against `UniformTemplate`. It does not rule out other order portfolios or establish completeness for any of them.
 
+Adding the single bridge `2–9` gives connected mask `32284067397957081418`. Lean verifies a walk from vertex zero to every vertex, the coloring, reflection invariance, and rejection under both orders. A one-position cyclic shift, mask `520167982292271824`, again succeeds. Hence splitting connected components repairs the disconnected example, but does not repair the connected one. In the controlled sample `connected.py`, 3 of 72 distinct connected reflection-fixed graphs missed both orders (a computational count).
+
+There is also a 20-edge counterexample, mask `32288571856586300362`, with **no articulation vertex**. Lean checks paths avoiding each of the 12 possible deleted vertices, 3-colorability, reversal invariance, and rejection in both passes. Its one-step cyclic shift `520172382083678968` is accepted. Splitting at connected components or single cut vertices thus does not fix every failure of this two-order portfolio.
+
 - `OrderPortfolio.lean` proves coloring pullback and the disjoint-block gluing rule.
 - `ReverseMask.lean` proves the edge relabeling and the generic two-pass rule.
 - `VerifiedPortfolio.lean` instantiates soundness for this exact template using `L-lib-7508`.
@@ -39,6 +43,8 @@ geng 10 | ./orbitbench candidate.rules 10 census-colorable
 ./orbitbench candidate.rules 10 orbit 29701506797642
 ./orbitbench candidate.rules 11 plant 1000000
 python3 -B find_reflection.py 200
+python3 -B connected.py
+python3 -B biconnected.py
 ```
 
 The independent Python evaluator reproduced all the concrete outcomes and agreed with the optimized C++ evaluator on 675 test masks at orders 9, 10, and 11. The main sweeps ran locally, with the nine-vertex run taking about 29 seconds and the ten-vertex representative run about 14 seconds. Raw output is in `results/`.
