@@ -75,12 +75,12 @@ private theorem literal_matches (n m k : Nat) :
   exact iter_matches k (start_matches n)
 
 /-- Every relation in the literal list is stable, not just rule 120. -/
-theorem literal_convergence {n : Nat} (m k : Nat) (pos : 0 < n) (late : n*(n+1)+1 ≤ k) :
+theorem literal_convergence {n : Nat} (m k : Nat) (pos : 0 < n) (late : n^2+1 ≤ k) :
     literalState n m (k+1) = literalState n m k := by
   cases k with
   | zero => omega
   | succ t =>
-    have before : n*(n+1) ≤ t := by omega
+    have before : n^2 ≤ t := by omega
     have h := literal_matches n m (t+1)
     rw [branch_convergence_next m t pos before] at h
     calc
@@ -90,7 +90,7 @@ theorem literal_convergence {n : Nat} (m k : Nat) (pos : 0 < n) (late : n*(n+1)+
 
 /-- At or after the bound, the entire literal list agrees with every later round. -/
 theorem literalState_stable {n : Nat} (m : Nat) (pos : 0 < n) {k t : Nat}
-    (late : n*(n+1)+1 ≤ k) (more : k ≤ t) : literalState n m t = literalState n m k := by
+    (late : n^2+1 ≤ k) (more : k ≤ t) : literalState n m t = literalState n m k := by
   induction t, more using Nat.le_induction with
   | base => rfl
   | succ t h ih =>
@@ -98,13 +98,10 @@ theorem literalState_stable {n : Nat} (m : Nat) (pos : 0 < n) {k t : Nat}
 
 /-- Replacing the official clock by the shorter clock preserves every answer. -/
 theorem answer_at_quadratic_clock {n : Nat} (m : Nat) (pos : 0 < n) :
-    answer n 2 m candidate = clockAnswer n m (n*(n+1)) := by
+    answer n 2 m candidate = clockAnswer n m (n^2) := by
   change clockAnswer n m (candidate.length * n^2) = _
   apply clockAnswer_stable m pos (Nat.le_refl _)
   rw [show candidate.length = 120 by rfl]
-  calc
-    n * (n+1) ≤ n * (2*n) := Nat.mul_le_mul_left _ (by omega)
-    _ = 2 * n^2 := by rw [Nat.pow_two]; ac_rfl
-    _ ≤ 120 * n^2 := Nat.mul_le_mul_right _ (by decide)
+  simpa using Nat.mul_le_mul_right (n^2) (show 1 ≤ 120 by decide)
 
 end EqualBench.VertexRound

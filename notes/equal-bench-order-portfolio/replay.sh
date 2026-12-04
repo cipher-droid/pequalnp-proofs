@@ -19,7 +19,7 @@ for mod in OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness AuditPo
            RepairFamily RepairExamples AuditRepair CliqueGlue AuditClique \
            RoundEncoding VertexMachine VertexEquivalence BranchMachine AuditVertex \
            FirstTrialSets FirstTrialPaint BipartiteGuarantee SharpClock AuditFirstTrial \
-           ConvergenceMeasure Convergence LiteralConvergence AuditConvergence; do
+           ConvergenceMeasure SingleFrontier ClashBudget Convergence LiteralConvergence AuditConvergence; do
     cp "$study/$mod.lean" "$work/"
 done
 
@@ -30,7 +30,7 @@ for mod in PEqualNP/Defs/UniformTemplate PEqualNP/Defs PEqualNP/Outside/L_lib_75
            OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness RepairFamily RepairExamples CliqueGlue \
            RoundEncoding VertexMachine VertexEquivalence BranchMachine \
            FirstTrialSets FirstTrialPaint BipartiteGuarantee SharpClock \
-           ConvergenceMeasure Convergence LiteralConvergence; do
+           ConvergenceMeasure SingleFrontier ClashBudget Convergence LiteralConvergence; do
     lean -j 1 -M 2400 -o "$mod.olean" "$mod.lean"
 done
 lean -j 1 -M 2400 AuditPortfolio.lean

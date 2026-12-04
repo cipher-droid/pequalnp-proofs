@@ -17,13 +17,17 @@ def live_prefix(n: int, mask: int) -> int:
         tried, a, b, c = s[2:6]
         untried = (full ^ tried).bit_count()
         unpainted = (full ^ (a | b | c)).bit_count()
-        return (n + 1) * untried + unpainted - n
+        conflict = any(group & neighborhood(graph, group) for group in (a, b, c))
+        return n * untried + unpainted + conflict - n
 
-    for t in range(n * (n + 1) + 1):
-        tried_base, _, tried, a, b, c, _ = state
+    for t in range(n * n + 1):
+        tried_base, base, tried, a, b, c, _ = state
+        free = full ^ (a | b | c)
         assert not (full ^ (a | neighborhood(graph, a))) or not (b or c), (n, mask, t)
         assert tried_base or not tried, (n, mask, t)
         assert not (tried_base and a) or tried != full, (n, mask, t)
+        assert not (free & neighborhood(graph, b) and free & neighborhood(graph, c)), (n, mask, t)
+        assert not (a & neighborhood(graph, a) or base & neighborhood(graph, base)), (n, mask, t)
         assert rank(state) >= 0, (n, mask, t)
         next_state = vertex_round(graph, state)
         if state == next_state:
