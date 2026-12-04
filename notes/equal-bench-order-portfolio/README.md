@@ -28,6 +28,7 @@ bash replay.sh
 
 ## Follow-up: how the template searches
 
+- [Exact round equivalence](VERTEX-EQUIVALENCE.md): Lean checks the candidate's five vertex sets and two flags against the literal template for every nonempty graph size and every run length.
 - [Greedy repair note](GREEDY-REPAIR.md): a graph-level derivation of the candidate, a Lean-checked family requiring an unbounded number of simultaneous repair seeds, and tests of breadth-first reordering.
 - [Clique-separator fallback](CLIQUE-SEPARATORS.md): verified coloring gluing, an explicit split that repairs the triangle chains, and a fixed-order benchmark.
 

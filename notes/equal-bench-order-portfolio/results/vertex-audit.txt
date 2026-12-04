@@ -1,0 +1,7 @@
+'EqualBench.VertexRound.flag_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.round_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.iter_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.answer_eq_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.step_eq_branch' depends on axioms: [propext, Quot.sound]
+'EqualBench.VertexRound.answer_eq_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.accepted_stays' depends on axioms: [propext]

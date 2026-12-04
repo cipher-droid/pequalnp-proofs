@@ -1,0 +1,14 @@
+checked=20000 n=9 elapsed=5.4s
+checked=40000 n=9 elapsed=12.1s
+checked=60000 n=9 elapsed=20.3s
+checked=80000 n=9 elapsed=28.3s
+checked=100000 n=9 elapsed=37.4s
+checked=120000 n=9 elapsed=46.0s
+checked=140000 n=9 elapsed=55.2s
+checked=160000 n=9 elapsed=64.2s
+checked=180000 n=9 elapsed=74.2s
+checked=200000 n=9 elapsed=85.4s
+checked=220000 n=9 elapsed=97.0s
+checked=240000 n=9 elapsed=108.6s
+checked=260000 n=9 elapsed=121.1s
+PASS n=9 representatives=274668 transitions=8837480 wall=130.45s

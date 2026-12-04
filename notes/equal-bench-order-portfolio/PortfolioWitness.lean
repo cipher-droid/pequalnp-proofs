@@ -174,7 +174,7 @@ private theorem getRel_foldl_at (f : List Nat → Rule → Nat) (rs : List Rule)
       exact ih (cur ++ [f cur r0]) k' hget
         (fun c₁ c₂ h => hloc c₁ c₂ (fun j hj hle => h j hj (by omega)))
 
-private theorem getRel_round_at (n r m : Nat) (rs : List Rule) (prv : List Nat)
+theorem getRel_round_at (n r m : Nat) (rs : List Rule) (prv : List Nat)
     (i : Nat) (rl : Rule) (hi : 1 ≤ i) (hget : rs[i - 1]? = some rl)
     (hloc : ∀ c₁ c₂, (∀ j, 1 ≤ j → j ≤ i - 1 → getRel c₁ j = getRel c₂ j) →
       evalRule n r m prv c₁ rl = evalRule n r m prv c₂ rl) :

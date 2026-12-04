@@ -9,7 +9,7 @@ For the given order, let `extend(S)` start at the independent set `S` and repeat
 1. `A0 = extend(∅)`.
 2. For each `s` outside `A0`, in order, `extend({s} ∪ (A0 \ N({s})))`.
 
-The trials all restart from the same base: they do **not** accumulate successful edits to it. Here is the derivation from the rule list. It is a mathematical argument and a differential test against the literal evaluator, not an all-size Lean equivalence theorem. The concrete examples further below do use verified Lean semantics.
+The trials all restart from the same base: they do **not** accumulate successful edits to it. The [exact round equivalence](VERTEX-EQUIVALENCE.md) kernel-checks the identities underlying this table and the graph-level update at the published clock. The reduction from those rounds to the separate greedy and bipartiteness search above is argued below and differentially tested, not an all-size Lean theorem. The concrete examples further below use verified Lean semantics.
 
 ### Round identities
 
