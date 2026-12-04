@@ -19,7 +19,11 @@ for mod in OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness AuditPo
            RepairFamily RepairExamples AuditRepair CliqueGlue AuditClique \
            RoundEncoding VertexMachine VertexEquivalence BranchMachine AuditVertex \
            FirstTrialSets FirstTrialPaint BipartiteGuarantee SharpClock AuditFirstTrial \
-           ConvergenceMeasure SingleFrontier ClashBudget Convergence LiteralConvergence AuditConvergence; do
+           ConvergenceMeasure SingleFrontier ClashBudget Convergence LiteralConvergence AuditConvergence \
+           LowerTransfer AuditLowerTransfer PendantMask PendantMaskExamples AuditPendantMask \
+           PendantClass AuditPendantClass PendantTrial AuditPendantTrial \
+           PendantFirstReset AuditPendantFirstReset PendantRetryGrowth PendantRetryReset \
+           PendantSharp AuditPendantSharp; do
     cp "$study/$mod.lean" "$work/"
 done
 
@@ -30,7 +34,9 @@ for mod in PEqualNP/Defs/UniformTemplate PEqualNP/Defs PEqualNP/Outside/L_lib_75
            OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness RepairFamily RepairExamples CliqueGlue \
            RoundEncoding VertexMachine VertexEquivalence BranchMachine \
            FirstTrialSets FirstTrialPaint BipartiteGuarantee SharpClock \
-           ConvergenceMeasure SingleFrontier ClashBudget Convergence LiteralConvergence; do
+           ConvergenceMeasure SingleFrontier ClashBudget Convergence LiteralConvergence PendantMask \
+           PendantMaskExamples LowerTransfer PendantClass PendantTrial PendantFirstReset \
+           PendantRetryGrowth PendantRetryReset PendantSharp; do
     lean -j 1 -M 2400 -o "$mod.olean" "$mod.lean"
 done
 lean -j 1 -M 2400 AuditPortfolio.lean
@@ -39,3 +45,9 @@ lean -j 1 -M 2400 AuditClique.lean
 lean -j 1 -M 2400 AuditVertex.lean
 lean -j 1 -M 2400 AuditFirstTrial.lean
 lean -j 1 -M 2400 AuditConvergence.lean
+lean -j 1 -M 2400 AuditPendantMask.lean
+lean -j 1 -M 2400 AuditLowerTransfer.lean
+lean -j 1 -M 2400 AuditPendantClass.lean
+lean -j 1 -M 2400 AuditPendantTrial.lean
+lean -j 1 -M 2400 AuditPendantFirstReset.lean
+lean -j 1 -M 2400 AuditPendantSharp.lean

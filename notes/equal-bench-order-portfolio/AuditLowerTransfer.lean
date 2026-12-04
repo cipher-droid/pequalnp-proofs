@@ -1,0 +1,5 @@
+import LowerTransfer
+
+#print axioms EqualBench.VertexRound.previous_tried_register
+#print axioms EqualBench.VertexRound.no_literal_fixed_before_tried_change
+#print axioms EqualBench.VertexRound.k4_literal_first_fixed
