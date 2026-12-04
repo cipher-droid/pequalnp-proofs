@@ -74,6 +74,10 @@ theorem steps_eq_branch {n : Nat} (m k : Nat) (s : State n) : steps m k s = bran
   | succ k ih =>
     rw [steps, branchSteps, step_eq_branch, ih]
 
+theorem clockAnswer_eq_branch {n : Nat} (m clock : Nat) (nonempty : 0 < n) :
+    clockAnswer n m clock = (branchSteps m clock (start n)).accepted := by
+  rw [clockAnswer_eq_vertex m clock nonempty, steps_eq_branch]
+
 theorem answer_eq_branch {n : Nat} (m : Nat) (nonempty : 0 < n) :
     answer n 2 m candidate = (branchSteps m (candidate.length * n ^ 2) (start n)).accepted := by
   rw [answer_eq_vertex m nonempty, steps_eq_branch]

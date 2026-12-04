@@ -17,7 +17,8 @@ cp "$source_dir/PEqualNP/Outside/L_lib_7508.lean" "$work/PEqualNP/Outside/"
 cp "$study/ReplayDefs.lean" "$work/PEqualNP/Defs.lean"
 for mod in OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness AuditPortfolio \
            RepairFamily RepairExamples AuditRepair CliqueGlue AuditClique \
-           RoundEncoding VertexMachine VertexEquivalence BranchMachine AuditVertex; do
+           RoundEncoding VertexMachine VertexEquivalence BranchMachine AuditVertex \
+           FirstTrialSets FirstTrialPaint BipartiteGuarantee SharpClock AuditFirstTrial; do
     cp "$study/$mod.lean" "$work/"
 done
 
@@ -26,10 +27,12 @@ export LEAN_PATH="$work:$library_path"
 lean --version
 for mod in PEqualNP/Defs/UniformTemplate PEqualNP/Defs PEqualNP/Outside/L_lib_7508 \
            OrderPortfolio ReverseMask VerifiedPortfolio PortfolioWitness RepairFamily RepairExamples CliqueGlue \
-           RoundEncoding VertexMachine VertexEquivalence BranchMachine; do
+           RoundEncoding VertexMachine VertexEquivalence BranchMachine \
+           FirstTrialSets FirstTrialPaint BipartiteGuarantee SharpClock; do
     lean -j 1 -M 2400 -o "$mod.olean" "$mod.lean"
 done
 lean -j 1 -M 2400 AuditPortfolio.lean
 lean -j 1 -M 2400 AuditRepair.lean
 lean -j 1 -M 2400 AuditClique.lean
 lean -j 1 -M 2400 AuditVertex.lean
+lean -j 1 -M 2400 AuditFirstTrial.lean

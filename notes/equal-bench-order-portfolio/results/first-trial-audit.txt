@@ -1,0 +1,5 @@
+'EqualBench.VertexRound.clockAnswer_eq_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.paint_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.clockAnswer_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.answer_of_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.edgeless_earlier_rejects' depends on axioms: [propext, Classical.choice, Quot.sound]

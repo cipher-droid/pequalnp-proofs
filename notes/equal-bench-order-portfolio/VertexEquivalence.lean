@@ -462,9 +462,16 @@ theorem iter_matches {n m : Nat} (clock : Nat) {raw : List Nat} {s : State n} (h
   | zero => exact h
   | succ k ih => exact ih (round_matches h)
 
+def clockAnswer (n m clock : Nat) : Bool :=
+  getRel (iter n 2 m candidate clock (candidate.map fun _ => 0)) candidate.length == 2 ^ (n ^ 2) - 1
+
+theorem clockAnswer_eq_vertex {n : Nat} (m clock : Nat) (nonempty : 0 < n) :
+    clockAnswer n m clock = (steps m clock (start n)).accepted :=
+  flag_answer nonempty (iter_matches clock (start_matches n)).accepted
+
 -- This is a uniform equivalence at the actual acceptance clock, not a census.
 theorem answer_eq_vertex {n : Nat} (m : Nat) (nonempty : 0 < n) :
     answer n 2 m candidate = (steps m (candidate.length * n ^ 2) (start n)).accepted :=
-  flag_answer nonempty (iter_matches (candidate.length * n ^ 2) (start_matches n)).accepted
+  clockAnswer_eq_vertex m _ nonempty
 
 end EqualBench.VertexRound
