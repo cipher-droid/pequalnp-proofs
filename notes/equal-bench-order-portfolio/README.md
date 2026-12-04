@@ -30,6 +30,7 @@ bash replay.sh
 
 - [Exact round equivalence](VERTEX-EQUIVALENCE.md): Lean checks the candidate's five vertex sets and two flags against the literal template for every nonempty graph size and every run length.
 - [Sharp bipartite clock](BIPARTITE-CLOCK.md): the literal template accepts by round `n` on every bipartite graph on `n` vertices; the edgeless graph requires exactly `n` rounds.
+- [All-graph convergence](CONVERGENCE.md): all 120 literal registers stabilize by `n(n+1)+1` on every nonempty graph. The official answer is already determined at `n(n+1)`.
 - [Greedy repair note](GREEDY-REPAIR.md): a graph-level derivation of the candidate, a Lean-checked family requiring an unbounded number of simultaneous repair seeds, and tests of breadth-first reordering.
 - [Clique-separator fallback](CLIQUE-SEPARATORS.md): verified coloring gluing, an explicit split that repairs the triangle chains, and a fixed-order benchmark.
 

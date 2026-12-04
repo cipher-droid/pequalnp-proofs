@@ -1,0 +1,18 @@
+n=1 labeled_masks=1 max_live_prefix=1
+n=2 labeled_masks=2 max_live_prefix=2
+n=3 labeled_masks=8 max_live_prefix=3
+n=4 labeled_masks=64 max_live_prefix=16
+n=5 labeled_masks=1024 max_live_prefix=25
+n=6 labeled_masks=32768 max_live_prefix=36
+PASS labeled_masks=33867
+pendant_clique n=4 live_prefix=16 literal_prefix=17 period=1 accepted=False
+pendant_clique n=5 live_prefix=25 literal_prefix=26 period=1 accepted=False
+pendant_clique n=6 live_prefix=36 literal_prefix=37 period=1 accepted=False
+pendant_clique n=7 live_prefix=49 literal_prefix=50 period=1 accepted=False
+pendant_clique n=8 live_prefix=64 literal_prefix=65 period=1 accepted=False
+pendant_clique n=9 live_prefix=81 literal_prefix=82 period=1 accepted=False
+pendant_clique n=10 live_prefix=100 literal_prefix=101 period=1 accepted=False
+pendant_clique n=16 live_prefix=256 literal_prefix=257 period=1 accepted=False
+pendant_clique n=24 live_prefix=576 literal_prefix=577 period=1 accepted=False
+pendant_clique n=32 live_prefix=1024 literal_prefix=1025 period=1 accepted=False
+pendant_clique n=44 live_prefix=1936 literal_prefix=1937 period=1 accepted=False

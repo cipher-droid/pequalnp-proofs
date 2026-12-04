@@ -1,0 +1,28 @@
+# A convergence bound for the literal ordered template
+
+For every nonempty graph on `n` vertices and every vertex labeling, all 120 relations of the original ordered width-two template are fixed by round **`n(n+1)+1`**. Its acceptance bit is fixed by round **`n(n+1)`** and therefore already equals the answer at the published `120n²` clock. The result covers both accepting and rejecting runs. It is about convergence, not correctness as a 3-colorability decider: the false negative from [L-lib-7726](https://github.com/open-goat/pequalnp-proofs/pull/157998) is not repaired by running longer.
+
+## What Lean checks
+
+- `ConvergenceMeasure.lean`: counting lemmas for adding a vertex and marking a seed as tried.
+- `Convergence.lean`: a decrease argument for the seven carried fields. If the machine is not fixed, it either adds at least one unpainted vertex without changing the tried set, or marks a previously untried seed. The measure is `(n+1)·untried + unpainted − n`. It starts at `n(n+1)`. The `n+1` weight pays for a reset that unpaints up to `n` vertices. A reachable state with no untried seeds has all vertices unpainted, which justifies subtracting `n` without losing strict decrease.
+- `LiteralConvergence.lean`: `literalState` is the original `UniformTemplate.iter n 2 m candidate` starting from the literal all-zero list. The proof checks that every `prev` in the exact candidate refers to one of the seven carried relations. Equal packed carried values therefore force equality of the **entire** next round; this accounts for the extra round in the full-state bound. `literalState_stable` states equality of the lists at any two clocks at or past the bound. `answer_at_quadratic_clock` compares the two answers directly.
+- `AuditConvergence.lean`: axiom audit for the five public convergence and clock theorems, checked with Lean 4.36.0. Only `propext`, `Classical.choice`, and `Quot.sound` are used.
+
+## Why a quadratic bound is needed
+
+Consider `K₄` on labels 0 through 3, with every additional vertex a leaf attached to vertex 0. The initial trial puts 0 in the first class, paints the remaining triangle in two rounds, paints the `n−4` isolated leaves one at a time, then fails and resets. That takes `1+2+(n−4)+1 = n` rounds. The saved base is `{0}`. Each of the other `n−1` vertices is then tried once. Its trial starts with that seed alone, since every seed is adjacent to 0. If the seed is a clique vertex, greedy growth adds all leaves. If it is a leaf, greedy growth adds vertex 1 and all other leaves. Either way this takes `n−4` growth rounds and leaves a triangle, so two paint rounds and one reset follow. Each retry also takes `n` rounds. The carried state first becomes fixed at `n²`, and the literal `prev 86` still reflects the pre-reset tried set at that round, so the full list first becomes fixed at `n²+1`.
+
+This is a direct trace argument, not part of the Lean upper-bound theorem. `convergence_probe.py` checks the projected ranking function on all labeled masks through order 6 and independently checks the literal prefix `n²+1` on pendant-clique examples through 44 vertices. It does not claim the exact worst-case constant term.
+
+## Reproduce
+
+With Lean 4.36.0 and the project's pinned Mathlib installed, run `bash replay.sh` from this directory in the fork. For the standalone archive, pass the `LEAN_PATH` from an existing project checkout and use the included files in `lean-replay/`:
+
+```sh
+pinned=$(cd /path/to/pequalnp-proofs/lean && env -u LEAN_PATH lake env printenv LEAN_PATH)
+bash replay.sh lean-replay "$pinned"
+python3 -B convergence_probe.py
+```
+
+The replay checks the Git blob IDs of the upstream semantics and soundness sources before compiling. This is a local proof replay, not a desk verdict.

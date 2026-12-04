@@ -1,0 +1,114 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PEqualNP/Outside/L_lib_7508.lean:55:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PEqualNP/Outside/L_lib_7508.lean:65:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PEqualNP/Outside/L_lib_7508.lean:65:21: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PEqualNP/Outside/L_lib_7508.lean:197:66: warning: This simp argument is unused:
+  List.length_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.foldl_cons, ih, pushRule, List.length_append, List.length_cons, List.length_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PEqualNP/Outside/L_lib_7508.lean:354:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PEqualNP/Outside/L_lib_7508.lean:357:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PEqualNP/Outside/L_lib_7508.lean:561:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PEqualNP/Outside/L_lib_7508.lean:563:48: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PEqualNP/Outside/L_lib_7508.lean:563:59: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PEqualNP/Outside/L_lib_7508.lean:564:48: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PEqualNP/Outside/L_lib_7508.lean:564:59: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PortfolioWitness.lean:69:50: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PortfolioWitness.lean:71:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PortfolioWitness.lean:69:50: warning: This simp argument is unused:
+  if_pos h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true h, Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PortfolioWitness.lean:71:67: warning: This simp argument is unused:
+  if_neg h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_false h, Bool.false_and, Bool.or_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PortfolioWitness.lean:97:42: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'EqualBench.OrderPortfolio.reverseMask_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.detects_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.detectsSplit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.union_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.connected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.biconnected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.dihedral_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.OrderPortfolio.Witness.rotated_adjacency' depends on axioms: [propext]
+'EqualBench.GreedyRepair.color_proper' depends on axioms: [propext, Quot.sound]
+'EqualBench.GreedyRepair.greedy_iff_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.seeds_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.seeds_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.connected_without_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.grouped_color_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.Examples.two_blocks_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.Examples.bfs18_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.CliqueGlue.colorable_union_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.GreedyRepair.Examples.triangle_prism_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.flag_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.round_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.iter_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.answer_eq_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.step_eq_branch' depends on axioms: [propext, Quot.sound]
+'EqualBench.VertexRound.answer_eq_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.accepted_stays' depends on axioms: [propext]
+'EqualBench.VertexRound.clockAnswer_eq_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.paint_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.clockAnswer_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.answer_of_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.edgeless_earlier_rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.branch_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.clockAnswer_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.literal_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.literalState_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBench.VertexRound.answer_at_quadratic_clock' depends on axioms: [propext, Classical.choice, Quot.sound]

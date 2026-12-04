@@ -20,7 +20,7 @@ The live state is five vertex sets and two flags. The vertex sets are a saved ba
 3. `VertexEquivalence.lean` checks the actual rule at every one of the 120 positions, and the proof for that position uses only previous-state fields or earlier positions. Its 120 local facts are generated from `candidate.rules`; each occurrence of `by rfl` checks the rule against `VerifiedPortfolio.candidate`, so the Python generator cannot change which literal is being certified. It uses the round-position lemma from `PortfolioWitness.lean`, whose argument follows the checked ten-vertex proof `L-lib-7514`. Induction then covers any number of rounds.
 4. `BranchMachine.lean` checks equivalence of the masked unions and the explicit branches. It also checks that a consistent accepted state is fixed.
 
-This proves the graph-level **round recurrence** and clock correspondence. It does not kernel-check the further analytical shortcut from that recurrence to testing maximal independent sets with a separate bipartiteness routine, or give a convergence bound on all graphs. The [bipartite clock result](BIPARTITE-CLOCK.md) separately gives a sharp bound on that input class. No theorem here resolves P vs NP.
+This proves the graph-level **round recurrence** and clock correspondence. It does not kernel-check the further analytical shortcut from that recurrence to testing maximal independent sets with a separate bipartiteness routine. The [all-graph convergence result](CONVERGENCE.md) uses the recurrence to bound the time to a literal fixed point, and the [bipartite clock result](BIPARTITE-CLOCK.md) separately gives a sharp acceptance bound on that input class. No theorem here resolves P vs NP.
 
 ## Replay
 

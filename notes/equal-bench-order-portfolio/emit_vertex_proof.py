@@ -101,7 +101,7 @@ theorem round_matches {n m : Nat} {raw : List Nat} {s : State n} (h : Matches ra
         e.rule(i, op, int(a), int(b))
     print("  exact ⟨h79, h83, h86, h93, h96, h99, h120⟩")
     print("""
-private theorem start_matches (n : Nat) : Matches (candidate.map fun _ => 0) (start n) := by
+theorem start_matches (n : Nat) : Matches (candidate.map fun _ => 0) (start n) := by
   exact ⟨fits_zero n, fits_zero n, fits_zero n, fits_zero n, fits_zero n, fits_zero n, fits_zero n⟩
 
 theorem iter_matches {n m : Nat} (clock : Nat) {raw : List Nat} {s : State n} (h : Matches raw s) :
